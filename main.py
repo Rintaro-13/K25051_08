@@ -1,5 +1,6 @@
 from flask import Flask, request, render_template
 import random # ランダムデータ作成のためのライブラリ
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -87,7 +88,41 @@ def uranai():
 
 @app.route('/uranai/play', methods=["POST"])
 def uranai_play():
-    return "占い結果は後で表示します"
+    name = request.form.get("name", "").strip()
+    birthday_str = request.form.get("birthday", "")
+
+    try:
+        if name == "":
+            raise ValueError
+
+        today_int = int(datetime.now().strftime("%Y%m%d"))
+        birth_date = datetime.strptime(birthday_str, "%Y-%m-%d")
+        birth_int = int(birth_date.strftime("%Y%m%d"))
+
+        results_table = [5, 1, 3, 2, 4]
+
+        diff = abs(today_int - birth_int)
+        index = (diff * len(name)) % 5
+        uranai_rank = results_table[index]
+
+        if uranai_rank == 5:
+            message = "最高の一日になりそうです！"
+        elif uranai_rank == 4:
+            message = "良いことがありそうです。"
+        elif uranai_rank == 3:
+            message = "いつも通り過ごしましょう。"
+        elif uranai_rank == 2:
+            message = "慎重に行動しましょう。"
+        else:
+            message = "無理をせず過ごしましょう。"
+
+    except ValueError:
+        uranai_rank = 1
+        message = "入力不備で占えませんでした"
+
+    return render_template('uranai_play.html',
+                           uranai_rank=uranai_rank,
+                           message=message)
 
 
 
