@@ -32,6 +32,17 @@ def janken_play():
 
     # リストの中からランダムに選ぶ
     cpu = random.choice(["rock", "scissor", "paper"])
+    is_settai = request.form.get("is_settai")
+
+    if is_settai:
+        if hand is None:
+            hand = "rock"
+        if hand == "rock":
+            cpu = "scissor"
+        elif hand == "scissor":
+            cpu = "paper"
+        elif hand == "paper":
+            cpu = "rock"
 
     # じゃんけん処理
     if hand == cpu:
