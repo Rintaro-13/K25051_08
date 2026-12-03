@@ -79,6 +79,18 @@ def janken_play():
                            is_win=is_win)
 
 
+# 占いアプリの入力画面
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+
+
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    return "占い結果は後で表示します"
+
+
+
 if __name__ == '__main__':
     # portは適宜書き換えてください
     app.run(host="0.0.0.0", port=8888, debug=True)
